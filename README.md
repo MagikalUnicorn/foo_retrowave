@@ -25,6 +25,22 @@ Hardware playback schedules register writes on a dedicated thread using a monoto
 
 Open **View → RetroWave OPL3 Monitor** during playback to inspect the latest values sent through the serial port. **Register Matrix** shows both banks in hexadecimal and highlights recent changes. A `--` marks an address with no captured value. In **Commands**, select one of the 18 channels to see its current pitch, key, output routing, and operator settings. Choose **Chip controls** to see OPL3 mode, four-operator pairing, timers, and percussion settings.
 
+## Screenshots
+
+### Preferences
+
+![RetroWave preferences showing the COM port, device details, seek fade, and board reset](docs/screenshots/main-window.png)
+
+![File Types preferences for enabling individual extensions](docs/screenshots/file-preferences.png)
+
+### OPL3 monitor
+
+![Register Matrix showing both OPL3 banks and highlighting recent writes](docs/screenshots/registers.png)
+
+![Channel State showing active keys and decoded register values for the selected channel](docs/screenshots/commands.png)
+
+![Chip Controls showing OPL3 mode, four-operator pairing, percussion, and timers](docs/screenshots/chip-controls.png)
+
 ## Formats
 
 | Formats | Extensions |

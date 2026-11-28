@@ -87,6 +87,9 @@ if ($Release) {
     foreach ($name in 'LICENSE', 'README.md', 'build.ps1', 'foo_retrowave.vcxproj') {
         $sourceFiles["foo_retrowave/$name"] = Join-Path $PSScriptRoot $name
     }
+    foreach ($file in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'docs/screenshots') -File -Filter '*.png') {
+        $sourceFiles["foo_retrowave/docs/screenshots/$($file.Name)"] = $file.FullName
+    }
     foreach ($notice in $libraryNotices) {
         $sourceFiles["foo_retrowave/third_party/$notice"] = Join-Path $PSScriptRoot "third_party/$notice"
     }
