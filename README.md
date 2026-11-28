@@ -7,7 +7,7 @@ A standalone Windows foobar2000 component for playing OPL music through the Yama
 - **Dedicated playback thread.** A monotonic clock schedules serial register writes outside the foobar2000 UI thread to keep note timing steady while you use the interface. If writes fall far behind, the player restores the chip state for the current playback position.
 - **Reconnect and resume.** A serial failure during hardware playback pauses the track and releases the port. Once the port is usable again, the player restores the OPL3 registers and resumes from the paused position.
 - **Decoder fallback.** If the board is unavailable when a track starts, foobar2000 automatically tries another enabled decoder. You can also switch to another decoder from the reconnect dialog.
-- **Seeking on the hardware.** The player releases old notes, restores the registers for the target position while the chip is muted, and optionally fades the board's output back in.
+- **Pop-free hardware seeking.** The player releases old notes and restores the registers for the target position while the chip is muted. The configurable seek fade-in has three settings, **Off**, **50 ms** (the default), and **100 ms**.
 - **Live OPL3 monitor.** View both register banks, see which of the 18 channels have their keys on, and inspect decoded operator settings, chip controls, and the active serial configuration.
 
 ## Use
@@ -25,7 +25,7 @@ Close the dialog or choose **Try another decoder** to hand the track back to foo
 
 Under **RetroWave OPL3 Express → File Types**, uncheck any extensions you want another decoder to handle and click **Apply**. All extensions are enabled by default. The setting takes effect the next time a file is opened.
 
-Set **Seek fade** on the main RetroWave page to **Off**, **50 ms** (the default), or **100 ms**. If you seek while paused, the fade begins when you resume playback.
+Adjust **Seek fade** on the main RetroWave page. If you seek while paused, the fade begins when you resume playback.
 
 The first use of a port and normal foobar2000 shutdown can reset the board. Seeks, track changes, and ordinary stops use register writes to clear notes, and stopping releases the port. Windows also closes the port if foobar2000 terminates abruptly. Use **Reset board** on the main preferences page to reset the selected port on demand. The button stops any active RetroWave playback first.
 
@@ -37,17 +37,21 @@ Open **View → RetroWave OPL3 Monitor** during playback to inspect the latest v
 
 ### Preferences
 
-![RetroWave preferences showing the COM port, device details, seek fade, and board reset](docs/screenshots/main-window.png)
-
-![File Types preferences for enabling individual extensions](docs/screenshots/file-preferences.png)
+<p>
+  <a href="docs/screenshots/main-window.png"><img src="docs/screenshots/main-window.png" width="48%" alt="RetroWave preferences showing the COM port, device details, seek fade, and board reset"></a>
+  <a href="docs/screenshots/file-preferences.png"><img src="docs/screenshots/file-preferences.png" width="48%" alt="File Types preferences for enabling individual extensions"></a>
+</p>
 
 ### OPL3 monitor
 
-![Register Matrix showing both OPL3 banks and highlighting recent writes](docs/screenshots/registers.png)
+<p>
+  <a href="docs/screenshots/registers.png"><img src="docs/screenshots/registers.png" width="48%" alt="Register Matrix showing both OPL3 banks and highlighting recent writes"></a>
+  <a href="docs/screenshots/commands.png"><img src="docs/screenshots/commands.png" width="48%" alt="Channel State showing active keys and decoded register values for the selected channel"></a>
+</p>
 
-![Channel State showing active keys and decoded register values for the selected channel](docs/screenshots/commands.png)
-
-![Chip Controls showing OPL3 mode, four-operator pairing, percussion, and timers](docs/screenshots/chip-controls.png)
+<p>
+  <a href="docs/screenshots/chip-controls.png"><img src="docs/screenshots/chip-controls.png" width="48%" alt="Chip Controls showing OPL3 mode, four-operator pairing, percussion, and timers"></a>
+</p>
 
 ## Formats
 
