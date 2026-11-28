@@ -1,0 +1,9 @@
+[submodule "third_party/adplug"]
+	path = third_party/adplug
+	url = https://github.com/adplug/adplug.git
+[submodule "third_party/libbinio"]
+	path = third_party/libbinio
+	url = https://github.com/adplug/libbinio.git
+[submodule "third_party/zlib"]
+	path = third_party/zlib
+	url = https://github.com/madler/zlib.git

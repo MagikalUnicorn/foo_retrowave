@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64EC">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64EC</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1F6F0378-4011-41F2-8E09-756B03E89F49}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <FoobarSdk Condition="'$(FoobarSdk)' == ''">$(MSBuildProjectDirectory)\..\sdk</FoobarSdk>
+    <AdPlugSource>$(MSBuildProjectDirectory)\third_party\adplug\src</AdPlugSource>
+    <BinioSource>$(MSBuildProjectDirectory)\third_party\libbinio\src</BinioSource>
+    <ZlibSource>$(MSBuildProjectDirectory)\third_party\zlib</ZlibSource>
+    <TargetName>foo_retrowave</TargetName>
+    <OutDir>$(MSBuildProjectDirectory)\build\$(Platform)\</OutDir>
+    <IntDir>$(MSBuildProjectDirectory)\build\$(Platform)\obj\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(FoobarSdk)\foobar2000;$(FoobarSdk);$(AdPlugSource);$(BinioSource);$(ZlibSource);$(MSBuildProjectDirectory)\build\generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(FoobarSdk)\foobar2000\shared\shared-$(Platform).lib;Setupapi.lib;Advapi32.lib;Comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Board.cpp" />
+    <ClCompile Include="src\Capture.cpp" />
+    <ClCompile Include="src\Component.cpp" />
+    <ClCompile Include="src\Metadata.cpp" />
+    <ClCompile Include="src\MonitorState.cpp" />
+    <ClCompile Include="src\MonitorWindow.cpp" />
+    <ClCompile Include="src\Opl.cpp" />
+    <ClCompile Include="src\Playback.cpp" />
+    <ClCompile Include="src\Settings.cpp" />
+    <ClCompile Include="src\Tracker.cpp" />
+    <ClCompile Include="$(AdPlugSource)\a2m.cpp" />
+    <ClCompile Include="$(AdPlugSource)\adl.cpp" />
+    <ClCompile Include="$(AdPlugSource)\adtrack.cpp" />
+    <ClCompile Include="$(AdPlugSource)\amd.cpp" />
+    <ClCompile Include="$(AdPlugSource)\bam.cpp" />
+    <ClCompile Include="$(AdPlugSource)\bmf.cpp" />
+    <ClCompile Include="$(AdPlugSource)\cff.cpp" />
+    <ClCompile Include="$(AdPlugSource)\cmf.cpp" />
+    <ClCompile Include="$(AdPlugSource)\cmfmcsop.cpp" />
+    <ClCompile Include="$(AdPlugSource)\coktel.cpp" />
+    <ClCompile Include="$(AdPlugSource)\composer.cpp" />
+    <ClCompile Include="$(AdPlugSource)\d00.cpp" />
+    <ClCompile Include="$(AdPlugSource)\database.cpp" />
+    <ClCompile Include="$(AdPlugSource)\dfm.cpp" />
+    <ClCompile Include="$(AdPlugSource)\dmo.cpp" />
+    <ClCompile Include="$(AdPlugSource)\dro.cpp" />
+    <ClCompile Include="$(AdPlugSource)\dro2.cpp" />
+    <ClCompile Include="$(AdPlugSource)\dtm.cpp" />
+    <ClCompile Include="$(AdPlugSource)\flash.cpp" />
+    <ClCompile Include="$(AdPlugSource)\fmc.cpp" />
+    <ClCompile Include="$(AdPlugSource)\got.cpp">
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="$(AdPlugSource)\herad.cpp" />
+    <ClCompile Include="$(AdPlugSource)\hsc.cpp" />
+    <ClCompile Include="$(AdPlugSource)\hsp.cpp" />
+    <ClCompile Include="$(AdPlugSource)\hybrid.cpp" />
+    <ClCompile Include="$(AdPlugSource)\hyp.cpp" />
+    <ClCompile Include="$(AdPlugSource)\ksm.cpp" />
+    <ClCompile Include="$(AdPlugSource)\mad.cpp" />
+    <ClCompile Include="$(AdPlugSource)\mkj.cpp" />
+    <ClCompile Include="$(AdPlugSource)\msc.cpp" />
+    <ClCompile Include="$(AdPlugSource)\mtk.cpp" />
+    <ClCompile Include="$(AdPlugSource)\mtr.cpp" />
+    <ClCompile Include="$(AdPlugSource)\pis.cpp" />
+    <ClCompile Include="$(AdPlugSource)\plx.cpp" />
+    <ClCompile Include="$(AdPlugSource)\protrack.cpp" />
+    <ClCompile Include="$(AdPlugSource)\psi.cpp" />
+    <ClCompile Include="$(AdPlugSource)\rat.cpp" />
+    <ClCompile Include="$(AdPlugSource)\raw.cpp" />
+    <ClCompile Include="$(AdPlugSource)\rix.cpp" />
+    <ClCompile Include="$(AdPlugSource)\rol.cpp" />
+    <ClCompile Include="$(AdPlugSource)\s3m.cpp" />
+    <ClCompile Include="$(AdPlugSource)\sa2.cpp" />
+    <ClCompile Include="$(AdPlugSource)\sixdepack.cpp" />
+    <ClCompile Include="$(AdPlugSource)\sng.cpp" />
+    <ClCompile Include="$(AdPlugSource)\sop.cpp" />
+    <ClCompile Include="$(AdPlugSource)\u6m.cpp" />
+    <ClCompile Include="$(AdPlugSource)\xad.cpp" />
+    <ClCompile Include="$(AdPlugSource)\xsm.cpp" />
+    <ClCompile Include="$(AdPlugSource)\debug.c" />
+    <ClCompile Include="$(AdPlugSource)\fprovide.cpp" />
+    <ClCompile Include="$(AdPlugSource)\lds.cpp" />
+    <ClCompile Include="$(AdPlugSource)\player.cpp" />
+    <ClCompile Include="$(AdPlugSource)\rad2.cpp" />
+    <ClCompile Include="$(BinioSource)\binio.cpp" />
+    <ClCompile Include="$(BinioSource)\binfile.cpp">
+      <AdditionalOptions>/Zc:strictStrings- %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="$(BinioSource)\binstr.cpp" />
+    <ClCompile Include="$(ZlibSource)\adler32.c" />
+    <ClCompile Include="$(ZlibSource)\crc32.c" />
+    <ClCompile Include="$(ZlibSource)\inflate.c" />
+    <ClCompile Include="$(ZlibSource)\inffast.c" />
+    <ClCompile Include="$(ZlibSource)\inftrees.c" />
+    <ClCompile Include="$(ZlibSource)\zutil.c" />
+    <ResourceCompile Include="src\Settings.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(FoobarSdk)\foobar2000\foobar2000_component_client\foobar2000_component_client.vcxproj">
+      <Project>{71AD2674-065B-48F5-B8B0-E1F9D3892081}</Project>
+    </ProjectReference>
+    <ProjectReference Include="$(FoobarSdk)\foobar2000\sdk\foobar2000_SDK.vcxproj">
+      <Project>{E8091321-D79D-4575-86EF-064EA1A4A20D}</Project>
+    </ProjectReference>
+    <ProjectReference Include="$(FoobarSdk)\pfc\pfc.vcxproj">
+      <Project>{EBFFFB4E-261D-44D3-B89C-957B31A0BF9C}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
