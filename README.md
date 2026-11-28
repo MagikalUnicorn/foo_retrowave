@@ -2,6 +2,14 @@
 
 A standalone Windows foobar2000 component for playing OPL music through the Yamaha YMF262 on SudoMaker's RetroWave OPL3 Express. The component writes register updates over USB serial. The board produces the sound at its analog output.
 
+## Features
+
+- **Dedicated playback thread.** A monotonic clock schedules serial register writes outside the foobar2000 UI thread to keep note timing steady while you use the interface. If writes fall far behind, the player restores the chip state for the current playback position.
+- **Reconnect and resume.** A serial failure during hardware playback pauses the track and releases the port. Once the port is usable again, the player restores the OPL3 registers and resumes from the paused position.
+- **Decoder fallback.** If the board is unavailable when a track starts, foobar2000 automatically tries another enabled decoder. You can also switch to another decoder from the reconnect dialog.
+- **Seeking on the hardware.** The player releases old notes, restores the registers for the target position while the chip is muted, and optionally fades the board's output back in.
+- **Live OPL3 monitor.** View both register banks, see which of the 18 channels have their keys on, and inspect decoded operator settings, chip controls, and the active serial configuration.
+
 ## Use
 
 1. Install `foo_retrowave.fb2k-component` from **Preferences → Components**.
@@ -11,17 +19,17 @@ A standalone Windows foobar2000 component for playing OPL music through the Yama
 
 Preferences follow the foobar2000 theme and show the selected port's device name, USB ID, and USB revision when Windows supplies them. The saved selection is marked **unavailable** when Windows stops listing it. The serial protocol sends register writes without a playback acknowledgement, so a port that accepts writes can still be connected to different hardware.
 
-If the port is unavailable when a track starts, the component logs the serial error to the foobar2000 console and automatically tries another enabled decoder. If the serial connection fails during hardware playback, the component releases the port and pauses playback. Keep the error dialog open and reconnect the board or free the COM port. Playback resumes from the paused position once the board is available. The dialog and console show the failed operation and the Windows error code and description when available.
+Keep the reconnect dialog open while you reconnect the board or free the COM port. The dialog and foobar2000 console show the failed operation and the Windows error code and description when available. Startup serial failures are logged to the console.
 
 Close the dialog or choose **Try another decoder** to hand the track back to foobar2000. To use a fallback, enable another decoder for that file under **Preferences → Playback → Decoding** and put it below RetroWave. A seekable fallback decoder resumes at the paused position. If no other decoder can open the track, playback stops.
 
 Under **RetroWave OPL3 Express → File Types**, uncheck any extensions you want another decoder to handle and click **Apply**. All extensions are enabled by default. The setting takes effect the next time a file is opened.
 
-Use **Seek fade** on the main RetroWave page to fade in the board's output after a seek. Choose **Off**, **50 ms** (the default), or **100 ms**. The component releases the old notes and restores the destination's registers with the chip muted. If you seek while paused, the fade begins when you resume playback.
+Set **Seek fade** on the main RetroWave page to **Off**, **50 ms** (the default), or **100 ms**. If you seek while paused, the fade begins when you resume playback.
 
 The first use of a port and normal foobar2000 shutdown can reset the board. Seeks, track changes, and ordinary stops use register writes to clear notes, and stopping releases the port. Windows also closes the port if foobar2000 terminates abruptly. Use **Reset board** on the main preferences page to reset the selected port on demand. The button stops any active RetroWave playback first.
 
-Hardware playback schedules register writes on a dedicated thread using a monotonic clock. foobar2000 receives silent PCM for its playback controls. The component reads metadata and validates file contents without a board. Converter and ReplayGain scanning require a software decoder that produces PCM audio.
+foobar2000 receives silent PCM for its playback controls. The component reads metadata and validates file contents without a board. Converter and ReplayGain scanning require a software decoder that produces PCM audio.
 
 Open **View → RetroWave OPL3 Monitor** during playback to inspect the latest values sent through the serial port. **Register Matrix** shows both banks in hexadecimal and highlights recent changes. A `--` marks an address with no captured value. In **Commands**, select one of the 18 channels to see its current pitch, key, output routing, and operator settings. Choose **Chip controls** to see OPL3 mode, four-operator pairing, timers, and percussion settings.
 
