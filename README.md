@@ -5,7 +5,7 @@ A standalone Windows foobar2000 component for playing OPL music through the Yama
 ## Features
 
 - **Dedicated playback thread.** A monotonic clock schedules serial register writes outside the foobar2000 UI thread to keep note timing steady while you use the interface. If writes fall far behind, the player restores the chip state for the current playback position.
-- **Reconnect and resume.** A serial failure during hardware playback pauses the track and releases the port. Once the port is usable again, the player restores the OPL3 registers and resumes from the paused position.
+- **Reconnect and resume.** Unplug and reconnect the RetroWave mid-track just like a pair of headphones. The player pauses and releases the serial port when you unplug it. Leave the reconnect dialog open and the player will restore the OPL3 registers and pick up where you left off when you plug it back in.
 - **Decoder fallback.** If the board is unavailable when a track starts, foobar2000 automatically tries another enabled decoder. You can also switch to another decoder from the reconnect dialog.
 - **Pop-free hardware seeking.** The player releases old notes and restores the registers for the target position while the chip is muted. The configurable seek fade-in has three settings, **Off**, **50 ms** (the default), and **100 ms**.
 - **Live OPL3 monitor.** View both register banks, see which of the 18 channels have their keys on, and inspect decoded operator settings, chip controls, and the active serial configuration.
